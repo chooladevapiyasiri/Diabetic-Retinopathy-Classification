@@ -284,6 +284,47 @@ Why TTA was not applied to RetinalNet:
 
 TTA was tested on RetinalNet but decreased performance. EfficientNet-B4, trained with ImageNet pretraining, produces consistent probability estimates across augmented views because its features are orientation-stable. RetinalNet, trained from scratch on a smaller domain-specific dataset, is more sensitive to image orientation and produces inconsistent outputs across views. Averaging inconsistent distributions degrades rather than improves predictions.
 
+#### Training Dynamics — Loss and QWK Curve Analysis
+
+![image](images/11.png)
+*Loss and QWK Curves for EfficientNet-B4*
+
+![image](images/12.png)
+*Loss and QWK Curves for RetinalNet*
+
+
+##### Loss Curve Analysis
+
+The loss curves show how effectively each model reduces error during training.
+
+- **EfficientNet-B4** — A clear change can be observed at Epoch 4, where the backbone is unfrozen. Before this point, the loss decreases gradually, as only the classification head is being trained. After unfreezing, the decline becomes steeper, indicating that the deeper layers are now being fine-tuned. The model reaches its lowest test loss relatively early, around Epoch 9, showing fast convergence.
+
+- **RetinalNet** — It starts with a much higher training loss (around 4.3), which is expected since it is trained from scratch. However, the loss decreases in a smooth and consistent manner across epochs. This type of curve is typical for a well-designed custom model and suggests stable learning throughout training.
+
+When comparing the two, RetinalNet shows more fluctuations in test loss. This is expected in imbalanced datasets, where the model must continuously adjust between learning majority and minority classes. Despite these fluctuations, the overall downward trend confirms effective learning.
+
+##### QWK Curve Analysis
+
+The Quadratic Weighted Kappa (QWK) curves represent insight into how well the models generalize.
+
+**EfficientNet-B4**
+
+- The QWK stabilizes around 0.59. There is a noticeable gap between training and testing performance, with training QWK exceeding 0.8 while test QWK remains significantly lower. This indicates overfitting, where the model learns the training data very well but struggles to generalize.
+
+- Unfreezing the backbone at Epoch 4 plays a crucial role in improving performance. Without this step,
+the model would likely have plateaued at a lower level.
+
+**RetinalNet**
+
+- The model achieves a higher peak QWK of 0.6399. Although a gap between training and testing still exists, the test curve is more dynamic, with occasional drops followed by recovery. These fluctuations
+suggest that the model encounters challenging batches but is able to recover, indicating a stable optimization process.
+
+- RetinalNet’s smooth training loss curve indicates that the architecture, along with techniques such as Kaiming initialization and the warmup learning rate schedule, provides stable and effective learning from scratch.
+  
+- RetinalNet reaches its best performance later (around Epoch 22), compared to EfficientNet. This reflects the nature of training from scratch, which requires more time but can eventually achieve better results.
+
+Both models show a clear gap between training and testing performance, indicating overfitting. This can be attributed to the strong class imbalance and the difficulty of distinguishing between visually similar classes, especially Grade 0 and Grade 1.
+
 #### Model Interpretability — Grad-CAM Analysis
 
 Gradient-weighted Class Activation Mapping (Grad-CAM) was used to visualise which regions of each retinal image each model focused on when making its prediction. This provides insight into whether the models are attending to clinically meaningful areas or being distracted by irrelevant features.
