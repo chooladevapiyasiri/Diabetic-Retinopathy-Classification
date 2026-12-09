@@ -225,7 +225,10 @@ RetinalNet outperforms EfficientNet-B4 in 6 out of 9 evaluation categories. Howe
 **EfficientNet-B4 (with Test-Time Augmentation)**
 
 ![image](images/7.png)
-*Figure 1: Your image caption here.*
+*Confusion Matrix for EfficientNet-B4*
+
+![image](images/9.png)
+*ROC and Precision-Recall Curves for EfficientNet-B4*
 
 | Grade             | Precision | Recall |   F1 | Support |
 | ----------------- | --------: | -----: | ---: | ------: |
@@ -236,6 +239,12 @@ RetinalNet outperforms EfficientNet-B4 in 6 out of 9 evaluation categories. Howe
 | 4 — Proliferative |      0.41 |   0.74 | 0.52 |     141 |
 
 **RetinalNet (Standard Single-Pass Inference)**
+
+![image](images/8.png)
+*Confusion Matrix for RetinalNet*
+
+![image](images/10.png)
+*ROC and Precision-Recall Curves for RetinalNet*
 
 | Grade             | Precision | Recall |   F1 | Support |
 | ----------------- | --------: | -----: | ---: | ------: |
