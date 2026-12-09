@@ -225,6 +225,7 @@ RetinalNet outperforms EfficientNet-B4 in 6 out of 9 evaluation categories. Howe
 **EfficientNet-B4 (with Test-Time Augmentation)**
 
 ![image](images/7.png)
+*Figure 1: Your image caption here.*
 
 | Grade             | Precision | Recall |   F1 | Support |
 | ----------------- | --------: | -----: | ---: | ------: |
