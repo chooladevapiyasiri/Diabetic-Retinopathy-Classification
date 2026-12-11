@@ -418,9 +418,9 @@ Both models were used to generate predictions on a large unlabelled dataset of a
 </p>
 
 <p align="center">
-  <img src="images/17.png" alt="Training vs Predicted Distribution for EfficientNet-B4" width="750">
+  <img src="images/18.png" alt="Training vs Predicted Distribution for RetinalNet" width="750">
   <br>
-  <em>Training vs Predicted Distribution for EfficientNet-B4</em>
+  <em>Training vs Predicted Distribution for RetinalNet</em>
 </p>
 
 **What Was Measured:** A well-calibrated model should produce a prediction distribution that roughly mirrors the true population prevalence. Significant deviation — particularly over-predicting the majority class — indicates inference-time bias.
