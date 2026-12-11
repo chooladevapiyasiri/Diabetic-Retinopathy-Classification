@@ -224,13 +224,17 @@ RetinalNet outperforms EfficientNet-B4 in 6 out of 9 evaluation categories. Howe
 
 **EfficientNet-B4 (with Test-Time Augmentation)**
 
-![image](images/7.png)
+<p align="center">
+  <img src="images/7.png" alt="Confusion Matrix for EfficientNet-B4" width="750">
+  <br>
+  <em>Confusion Matrix for EfficientNet-B4</em>
+</p>
 
-*Confusion Matrix for EfficientNet-B4*
-
-![image](images/9.png)
-
-*ROC and Precision-Recall Curves for EfficientNet-B4*
+<p align="center">
+  <img src="images/9.png" alt="ROC and Precision-Recall Curves for EfficientNet-B4" width="750">
+  <br>
+  <em>ROC and Precision-Recall Curves for EfficientNet-B4</em>
+</p>
 
 | Grade             | Precision | Recall |   F1 | Support |
 | ----------------- | --------: | -----: | ---: | ------: |
@@ -242,13 +246,18 @@ RetinalNet outperforms EfficientNet-B4 in 6 out of 9 evaluation categories. Howe
 
 **RetinalNet (Standard Single-Pass Inference)**
 
-![image](images/8.png)
+<p align="center">
+  <img src="images/8.png" alt="Confusion Matrix for RetinalNet" width="750">
+  <br>
+  <em>Confusion Matrix for RetinalNet</em>
+</p>
 
-*Confusion Matrix for RetinalNet*
+<p align="center">
+  <img src="images/10.png" alt="ROC and Precision-Recall Curves for RetinalNet" width="750">
+  <br>
+  <em>ROC and Precision-Recall Curves for RetinalNet</em>
+</p>
 
-![image](images/10.png)
-
-*ROC and Precision-Recall Curves for RetinalNet*
 
 | Grade             | Precision | Recall |   F1 | Support |
 | ----------------- | --------: | -----: | ---: | ------: |
@@ -290,14 +299,17 @@ TTA was tested on RetinalNet but decreased performance. EfficientNet-B4, trained
 
 #### Training Dynamics — Loss and QWK Curve Analysis
 
-![image](images/11.png)
+<p align="center">
+  <img src="images/11.png" alt="Loss and QWK Curves for EfficientNet-B4" width="750">
+  <br>
+  <em>Loss and QWK Curves for EfficientNet-B4</em>
+</p>
 
-*Loss and QWK Curves for EfficientNet-B4*
-
-![image](images/12.png)
-
-*Loss and QWK Curves for RetinalNet*
-
+<p align="center">
+  <img src="images/12.png" alt="Loss and QWK Curves for RetinalNet" width="750">
+  <br>
+  <em>Loss and QWK Curves for RetinalNet</em>
+</p>
 
 ##### Loss Curve Analysis
 
@@ -337,9 +349,11 @@ Gradient-weighted Class Activation Mapping (Grad-CAM) was used to visualise whic
 
 **EfficientNet-B4**
 
-![image](images/13.png)
-
-*Grad-CAM visualizations for EfficientNet-B4*
+<p align="center">
+  <img src="images/13.png" alt="Grad-CAM visualizations for EfficientNet-B4" width="750">
+  <br>
+  <em>Grad-CAM visualizations for EfficientNet-B4</em>
+</p>
 
 - Shows fine-grained, localised attention — focuses on small specific regions rather than broad areas
 - For correct predictions in Grades 1 and 3, attention concentrates on small lesion regions, reflecting the pretrained backbone's ability to detect subtle textures
@@ -348,9 +362,11 @@ Gradient-weighted Class Activation Mapping (Grad-CAM) was used to visualise whic
 
 **RetinalNet**
 
-![image](images/14.png)
-
-*Grad-CAM visualizations for RetinalNet*
+<p align="center">
+  <img src="images/14.png" alt="Grad-CAM visualizations for RetinalNet" width="750">
+  <br>
+  <em>Grad-CAM visualizations for RetinalNet</em>
+</p>
 
 - Shows broader, more structured attention — often forms circular or halo-like patterns centred on the retinal region
 - For correct predictions in Grades 3 and 4, attention concentrates on the central retina and major blood vessels — clinically appropriate regions where haemorrhages are typically found
@@ -365,9 +381,11 @@ Reliability diagrams measure how well a model's predicted probabilities reflect 
 
 **EfficientNet-B4**
 
-![image](images/15.png)
-
-*Reliability Diagram for EfficientNet-B4*
+<p align="center">
+  <img src="images/15.png" alt="Reliability Diagram for EfficientNet-B4" width="750">
+  <br>
+  <em>Reliability Diagram for EfficientNet-B4</em>
+</p>
 
 - The reliability curve lies below the diagonal across the lower probability range (0.0–0.5)
 - This indicates overconfidence — the model assigns higher probabilities than the actual observed frequencies
@@ -376,9 +394,11 @@ Reliability diagrams measure how well a model's predicted probabilities reflect 
 
 **RetinalNet**
 
-![image](images/16.png)
-
-*Reliability Diagram for RetinalNet*
+<p align="center">
+  <img src="images/16.png" alt="Reliability Diagram for RetinalNet" width="750">
+  <br>
+  <em>Reliability Diagram for RetinalNet</em>
+</p>
 
 - The reliability curve closely follows the diagonal across most probability ranges
 - This indicates strong calibration — predicted probabilities align well with actual outcomes
@@ -391,15 +411,17 @@ Reliability diagrams measure how well a model's predicted probabilities reflect 
 
 Both models were used to generate predictions on a large unlabelled dataset of approximately 53,000 retinal images (~53GB). The predicted class distributions were compared against the known training distribution to test whether the models behave realistically on naturally distributed real-world data.
 
+<p align="center">
+  <img src="images/17.png" alt="Training vs Predicted Distribution for EfficientNet-B4" width="750">
+  <br>
+  <em>Training vs Predicted Distribution for EfficientNet-B4</em>
+</p>
 
-![image](images/17.png)
-
-*Training vs Predicted Distribution for EfficientNet-B4*
-
-
-![image](images/18.png)
-
-*Training vs Predicted Distribution for RetinalNet*
+<p align="center">
+  <img src="images/17.png" alt="Training vs Predicted Distribution for EfficientNet-B4" width="750">
+  <br>
+  <em>Training vs Predicted Distribution for EfficientNet-B4</em>
+</p>
 
 **What Was Measured:** A well-calibrated model should produce a prediction distribution that roughly mirrors the true population prevalence. Significant deviation — particularly over-predicting the majority class — indicates inference-time bias.
 
